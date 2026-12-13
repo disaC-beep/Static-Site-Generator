@@ -1,6 +1,4 @@
-!#/bin/bash
+#!/bin/bash
 
-for test in tests/*; do
-	python3 -m unittest "$test"
-done 
+python3 -m unittest discover -s tests -v
 
