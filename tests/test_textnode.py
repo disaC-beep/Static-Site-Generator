@@ -1,5 +1,5 @@
 import unittest
-from src.textnode import TextNode, TextType
+from src.textnode import TextNode, TextType, text_node_to_html_node
 
 class TestTextNode(unittest.TestCase):
     def setUp(self):
@@ -31,8 +31,15 @@ class TestTextNode(unittest.TestCase):
         node1 = TextNode("This is a text node.", TextType.TEXT)
         self.assertNotEqual(node1, self.node)
 
-    
+    def test_text(self):
+        node = TextNode('This is a test node', TextType.TEXT)
+        text_node = text_node_to_html_node(node)
+        self.assertEqual(text_node.tag, None)
+        self.assertEqual(text_node.value, 'This is a text node.')
 
+
+
+    
 if __name__ == "__main__":
     unittest.main()
 
