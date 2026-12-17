@@ -1,5 +1,10 @@
 import unittest
-from src.textnode import TextNode, TextType, text_node_to_html_node
+from src.textnode import (
+        TextNode,
+        TextType,
+        text_node_to_html_node,
+        split_nodes_delimiter
+        )
 
 class TestTextNode(unittest.TestCase):
     def setUp(self):
@@ -35,11 +40,25 @@ class TestTextNode(unittest.TestCase):
         node = TextNode('This is a test node', TextType.TEXT)
         text_node = text_node_to_html_node(node)
         self.assertEqual(text_node.tag, None)
-        self.assertEqual(text_node.value, 'This is a text node.')
+        self.assertEqual(text_node.value, 'This is a test node')
 
 
-
-    
+class TestSplitNodeFunc(unittest.TestCase):
+    def setUp(self):
+        self.node = split_nodes_delimiter(["This is text with a `code block` word"], "`",TextType.TEXT)
+        '''
+        node2 = TextNode("This is a text node", TextType.TEXT)
+        node3 = TextNode("This is a text with _italic_ words", TextType.TEXT)
+        node4 = TextNode("This is a text with **bold** words", TextType.TEXT)
+'''
+    def test_splitFunc(self):
+        self.assertEqual(self.node, [
+            TextNode("This is text with a ", TextType.TEXT),
+            TextNode("code block", TextType.CODE),
+            TextNode(" word", TextType.TEXT)
+            ]
+                         )
+        
 if __name__ == "__main__":
     unittest.main()
 
